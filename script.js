@@ -13,10 +13,12 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const busRef = db.ref("qala_koroglu/status");
 
+const stops=[
   { name: "Qala(mənim dayanacağım)", coords: [40.472072, 50.114054] },
   { name: "Milli Aviasiya akademiyası", coords: [40.455893, 50.069663] },
   { name: "Baku Expo Centre", coords: [40.436051, 50.031591] },
   { name: "Heydər Əliyev prospekti 370", coords: [40.440091, 50.012435] },
+  { name: "Koroğlu metro stansiyası", coords: [40.420653, 49.918046]}
 ];
 
 // Status ayarları
@@ -64,7 +66,7 @@ function createBusIcon(color) {
 }
 
 let busMarker = L.marker(stops[0].coords, {
-  icon: createBusIcon(statusConfig[currentStatus].color)
+  icon: createBusIcon(statusConfig[currentStatus].color) 
 }).addTo(map);
 
 // Ekrandakı statusu yeniləyirik (ən son məlumat köhnəni silir)
