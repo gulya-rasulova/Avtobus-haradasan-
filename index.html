@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avtobus İzləyici — Prototip</title>
+  <!-- Leaflet CSS (Xəritə üçün) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1>🚌 Bakı Avtobus İzləyici</h1>
+    <p class="route-badge">Marşrut: 5 (Nümunə simulyasiya)</p>
+  </header>
+
+  <main class="container">
+    <!-- Xəritə -->
+    <div id="map"></div>
+
+    <!-- Canlı Status Kartı -->
+    <section class="status-card" id="statusCard">
+      <div class="status-header">
+        <span class="dot" id="statusDot"></span>
+        <strong id="statusText">Oturmağa yer var</strong>
+      </div>
+      <div class="status-meta">
+        <span>Yeniləndi: <b id="timeLabel">indicə</b></span>
+        <span>Növbəti: <b id="nextStop">28 May</b></span>
+      </div>
+    </section>
+
+    <!-- Status Yeniləmə Düymələri -->
+    <section class="actions">
+      <p class="actions-title">Hazırda avtobusun vəziyyəti necədir?</p>
+      <div class="btn-group">
+        <button class="btn btn-green" onclick="updateStatus('bos')">
+          🟢 Oturmağa yer var
+        </button>
+        <button class="btn btn-yellow" onclick="updateStatus('orta')">
+          🟡 Ayaqüstü yer var
+        </button>
+        <button class="btn btn-red" onclick="updateStatus('dolu')">
+          🔴 Doludur / Yer yoxdur
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Leaflet JS (Xəritə üçün) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
