@@ -1,4 +1,18 @@
-const stops = [
+// 1. Firebase bağlantısı
+const firebaseConfig = {
+  apiKey: "AIzaSyB_wz3tk_erp5yGlI0RYB5kf7TTC9_l6Sw",
+  authDomain: "baku-bus-f7a23.firebaseapp.com",
+  databaseURL: "https://baku-bus-f7a23-default-rtdb.firebaseio.com",
+  projectId: "baku-bus-f7a23",
+  storageBucket: "baku-bus-f7a23.firebasestorage.app",
+  messagingSenderId: "893451378482",
+  appId: "1:893451378482:web:07360fffaab1c51f76412b",
+  measurementId: "G-BVNP2VN6Y7"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const busRef = db.ref("qala_koroglu/status");
+
   { name: "Qala(mənim dayanacağım)", coords: [40.472072, 50.114054] },
   { name: "Milli Aviasiya akademiyası", coords: [40.455893, 50.069663] },
   { name: "Baku Expo Centre", coords: [40.436051, 50.031591] },
@@ -65,12 +79,19 @@ function renderStatus() {
 
 // İstifadəçi düyməyə basanda
 function updateStatus(newStatus) {
-  currentStatus = newStatus;
-  lastUpdated = Date.now();
-  localStorage.setItem("busStatus", newStatus);
-  localStorage.setItem("busTime", lastUpdated);
-  renderStatus();
+  busRef.set({
+    status: newStatus,
+    time: Date.now()
+  });
 }
+busRef.on("value", (snapshot) => {
+  const data = snapshot.val();
+  if (data) {
+    currentStatus = data.status;
+    lastUpdated = data.time;
+    renderStatus();
+  }
+});
 
 // Zaman etiketini hesablayır ("indicə", "1 dəq əvvəl"...)
 function updateTimeLabel() {
